@@ -1,0 +1,6 @@
+.DS_store
+*.out
+*.o
+objs/
+philo/philo
+philo_bonus
