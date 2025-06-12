@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:47:17 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/12 11:58:32 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 12:11:17 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,5 +33,6 @@ void	*routine(void *arg)
 		clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
 	ft_sleep(philo->id);
 	think(philo->id);
+	die(philo);
 	return ((void *)1);
 }

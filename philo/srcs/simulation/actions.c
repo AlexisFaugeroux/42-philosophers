@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 11:42:15 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/12 11:58:09 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 12:10:56 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,4 +28,10 @@ void	ft_sleep(int philo_id)
 void	think(int philo_id)
 {
 	printf("%ld %d is thinking\n", now_ms(), philo_id);
+}
+
+void	die(t_philo	*philo)
+{
+	philo->state->is_dead = true;
+	printf("%ld %d died\n", now_ms(), philo->id);
 }
