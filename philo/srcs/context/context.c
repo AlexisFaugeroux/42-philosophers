@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:09:07 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 16:12:12 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 11:32:35 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,16 @@ static bool	init_philos(t_philo **philo, int nb_philos)
 			return (false);
 		i++;
 	}
+	i = 0;
+	while (i < nb_philos)
+	{
+		philo[i]->right_fork = philo[(i + 1) % nb_philos]->left_fork;
+		i++;
+	}
 	return (true);
 }
 
-void	new_ctx(int argc, char *argv[])
+void	set_ctx(t_args *args)
 {
 	t_ctx	**ctx;
 
@@ -36,24 +42,22 @@ void	new_ctx(int argc, char *argv[])
 	if (!(*ctx))
 	{
 		*ctx = (t_ctx *)malloc(sizeof(t_ctx));
-		(*ctx)->nb_philo = ft_atof(argv[1]);
-		(*ctx)->die_time = ft_atof(argv[2]);
-		(*ctx)->eat_time = ft_atof(argv[3]);
-		(*ctx)->sleep_time = ft_atof(argv[4]);
-		if (argc == 6)
-			(*ctx)->nb_meal = ft_atof(argv[5]);
-		else
-			(*ctx)->nb_meal = -1;
 		if (!(*ctx))
 			clean_exit("malloc failed()", EXIT_FAILURE);
 		(*ctx)->philo = (t_philo **)malloc(sizeof(t_philo *)
-				* ((*ctx)->nb_philo + 1));
+				* (args->nb_philo + 1));
 		if (!(*ctx)->philo)
 			clean_exit("malloc failed()", EXIT_FAILURE);
-		(*ctx)->philo[(*ctx)->nb_philo] = NULL;
-		if (!init_philos((*ctx)->philo, (*ctx)->nb_philo))
+		(*ctx)->philo[args->nb_philo] = NULL;
+		if (!init_philos((*ctx)->philo, args->nb_philo))
 			clean_exit("init_philos() failed", EXIT_FAILURE);
+		(*ctx)->nb_philo = args->nb_philo;
+		(*ctx)->die_time = args->die_time;
+		(*ctx)->eat_time = args->eat_time;
+		(*ctx)->sleep_time = args->sleep_time;
+		(*ctx)->nb_meal = args->nb_meal;
 	}
+	free(args);
 }
 
 t_ctx	**get_ctx(void)

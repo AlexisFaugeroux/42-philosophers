@@ -6,22 +6,22 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:28:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 15:28:41 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 11:37:42 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../includes/parse.h"
 #include "../includes/context.h"
-#include "../includes/threads.h"
+#include "../includes/simulation.h"
 
 int	main(int argc, char *argv[])
 {
-	if (argc < 5)
-		return (printf("Invalid number of arguments\n"), 1);
-	new_ctx(argc, argv);
-	init_mutexes();
-	create_threads();
-	join_threads();
-	destroy_mutexes();
+	t_args	*args;
+
+	args = NULL;
+	parse(&args, argc, argv);
+	set_ctx(args);
+	start();
 	free_ctx();
 	return (0);
 }

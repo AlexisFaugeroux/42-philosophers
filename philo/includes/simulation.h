@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:53:25 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 14:57:45 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 11:58:44 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,11 @@
 
 # include "./philo.h"
 
-void	*start(void *arg);
+void	start(void);
+void	*routine(void *arg);
+
+void	eat(int philo_id);
+void	ft_sleep(int philo_id);
+void	think(int philo_id);
 
 #endif

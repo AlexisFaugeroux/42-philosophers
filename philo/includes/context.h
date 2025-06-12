@@ -6,14 +6,14 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:22:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 15:50:34 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 10:23:14 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONTEXT_H
 # define CONTEXT_H
 
-# include "./philo.h"
+# include "./parse.h"
 
 // fork
 t_fork	*new_fork(void);
@@ -28,7 +28,7 @@ t_philo	*new_philo(int id);
 void	free_philo(t_philo *philo);
 
 // context
-void	new_ctx(int argc, char *argv[]);
+void	set_ctx(t_args *args);
 t_ctx	**get_ctx(void);
 void	free_ctx(void);
 

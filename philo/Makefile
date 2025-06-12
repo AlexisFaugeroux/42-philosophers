@@ -29,12 +29,16 @@ SRCS_FILES		= main.c \
 				  context/fork.c \
 				  context/philo.c \
 				  context/state.c \
+				  parse/parse.c \
+				  simulation/actions.c \
+				  simulation/routine.c \
 				  simulation/start.c \
 				  threads/create_threads.c \
 				  threads/destroy_mutexes.c \
 				  threads/init_mutexes.c \
 				  threads/join_threads.c \
 				  utils/clean_exit.c \
+				  utils/ft_atoi.c \
 				  utils/ft_atod.c \
 				  utils/ft_atof.c \
 				  utils/ft_isdigit.c \

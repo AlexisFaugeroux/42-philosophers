@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:33:39 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 12:30:53 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 10:11:06 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void	clean_exit(char *err_msg, int exit_code);
 // libft
 bool	ft_isdigit(int c);
 bool	ft_isspace(int c);
+int		ft_atoi(char const *nptr);
 float	ft_atof(char const *nptr);
 double	ft_atod(char const *nptr);
 

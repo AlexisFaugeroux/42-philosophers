@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:18:04 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 15:25:18 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 11:33:03 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,7 @@ t_philo	*new_philo(int id)
 	philo->left_fork = new_fork();
 	if (!philo->left_fork)
 		return (NULL);
-	philo->right_fork = new_fork();
-	if (!philo->right_fork)
-		return (NULL);
+	philo->right_fork = NULL;
 	philo->state = new_state(false);
 	if (!philo->state)
 		return (NULL);
@@ -40,8 +38,6 @@ void	free_philo(t_philo *philo)
 	{
 		if (philo->left_fork)
 			free_fork(philo->left_fork);
-		if (philo->right_fork)
-			free_fork(philo->right_fork);
 		if (philo->state)
 			free_state(philo->state);
 		free(philo);

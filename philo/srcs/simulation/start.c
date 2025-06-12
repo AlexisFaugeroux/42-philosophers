@@ -5,18 +5,17 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/06/09 14:47:17 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 16:16:27 by afaugero         ###   ########.fr       */
+/*   Created: 2025/06/12 10:30:24 by afaugero          #+#    #+#             */
+/*   Updated: 2025/06/12 12:07:47 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/simulation.h"
+#include "../../includes/threads.h"
 
-void	*start(void *arg)
+void	start(void)
 {
-	t_ctx	*ctx;
-
-	ctx = (t_ctx *)arg;
-	printf("NB_PHILO: %d\n", ctx->nb_philo);
-	return ((void *)1);
+	init_mutexes();
+	create_threads();
+	join_threads();
+	destroy_mutexes();
 }

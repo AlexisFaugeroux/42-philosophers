@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:41:15 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 15:51:01 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/12 11:52:32 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,12 @@ void	create_threads(void)
 	i = 0;
 	while (i < ctx->nb_philo)
 	{
-		if (pthread_create(&(ctx->philo[i]->thread), NULL, &start, ctx) != 0)
+		if (pthread_create(&(ctx->philo[i]->thread),
+				NULL,
+				&routine,
+				ctx->philo[i])
+			!= 0)
 			clean_exit("pthread_create() failed", EXIT_FAILURE);
-		printf("Philo %d has been created\n", i);
 		i++;
 	}
 }
