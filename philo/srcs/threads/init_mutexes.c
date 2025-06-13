@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:25:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 16:12:28 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/13 10:45:12 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ void	init_mutexes(void)
 
 	ctx = *get_ctx();
 	i = 0;
+	if (pthread_mutex_init(&(ctx->print_mutex), NULL) != 0)
+		clean_exit("pthread_mutex_init_failed()", EXIT_FAILURE);
 	while (i < ctx->nb_philo)
 	{
 		if (pthread_mutex_init(&(ctx->philo[i]->left_fork->mutex), NULL) != 0)

@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:28:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/09 12:54:03 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/13 10:40:16 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,13 @@ typedef struct s_philo
 
 typedef struct s_ctx
 {
-	int		nb_philo;
-	int		die_time;
-	int		eat_time;
-	int		sleep_time;
-	int		nb_meal;
-	t_philo	**philo;
+	int				nb_philo;
+	int				die_time;
+	int				eat_time;
+	int				sleep_time;
+	int				nb_meal;
+	t_philo			**philo;
+	pthread_mutex_t	print_mutex;
 }				t_ctx;
 
 #endif
