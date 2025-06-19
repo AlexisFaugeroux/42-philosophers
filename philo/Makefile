@@ -31,7 +31,8 @@ SRCS_FILES		= main.c \
 				  context/state.c \
 				  parse/parse.c \
 				  simulation/actions.c \
-				  simulation/routine.c \
+				  simulation/monitor.c \
+				  simulation/philo.c \
 				  simulation/start.c \
 				  threads/create_threads.c \
 				  threads/destroy_mutexes.c \

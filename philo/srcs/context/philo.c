@@ -6,13 +6,13 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:18:04 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/12 11:33:03 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/19 10:29:04 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/context.h"
 
-t_philo	*new_philo(int id)
+t_philo	*new_philo(int id, long start_time)
 {
 	t_philo		*philo;
 
@@ -27,7 +27,7 @@ t_philo	*new_philo(int id)
 	if (!philo->state)
 		return (NULL);
 	philo->id = id;
-	philo->start_last_meal = 0;
+	philo->start_last_meal = start_time;
 	philo->meals_eaten = 0;
 	return (philo);
 }

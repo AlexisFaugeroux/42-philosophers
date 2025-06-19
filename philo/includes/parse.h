@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 09:57:53 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/12 10:17:31 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/19 11:01:39 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,6 @@ typedef struct s_args
 	int	nb_meal;
 }				t_args;
 
-void	parse(t_args **args, int argc, char *argv[]);
+bool	parse(t_args **args, int argc, char *argv[]);
 
 #endif

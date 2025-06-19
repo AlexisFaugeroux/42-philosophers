@@ -3,4 +3,4 @@
 *.o
 objs/
 philo/philo
-philo_bonus
+philo_bonus/philo_bonus

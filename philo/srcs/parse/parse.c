@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 09:57:33 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/12 11:09:13 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/19 11:09:18 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,23 +31,31 @@ static t_args	*new_args(int argc, char *argv[])
 	return (args);
 }
 
-void	parse(t_args **args, int argc, char *argv[])
+bool	parse(t_args **args, int argc, char *argv[])
 {
-	int	i;
-
 	if (argc < 5)
-		clean_exit("Invalid number of arguments", EXIT_FAILURE);
-	if (argv[1] <= 0)
-		clean_exit("Invalid value for number of philosophers", EXIT_FAILURE);
-	i = 2;
-	while (i < argc)
-	{
-		if (argv[i] <= 0)
-		{
-			clean_exit("Null or negative value for time argument",
-				EXIT_FAILURE);
-		}
-		i++;
-	}
+		return (write(2, "Invalid number of arguments\n", 28), false);
 	*args = new_args(argc, argv);
+	if ((*args)->nb_philo <= 0)
+	{
+		return (
+			free(*args),
+			write(2, "Invalid value for number of philosophers\n", 41),
+			false);
+	}
+	if ((*args)->die_time <= 0
+		|| (*args)->eat_time <= 0
+		|| (*args)->sleep_time <= 0)
+	{
+		return (
+			free(*args),
+			write(2, "Null or negative value for time argument\n", 42),
+			false);
+	}
+	if (argc == 6 && (*args)->nb_meal <= 0)
+		return (
+			free(*args),
+			write(2, "Number of meals must be greater than 0\n", 39),
+			false);
+	return (true);
 }
