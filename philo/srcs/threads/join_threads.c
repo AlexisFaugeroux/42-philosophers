@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:19:08 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/13 13:36:29 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/24 11:36:46 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ void	join_threads(void)
 			clean_exit("pthread_join() failed", EXIT_FAILURE);
 		i++;
 	}
-	if (pthread_join(ctx->monitor, NULL) != 0)
+	if (pthread_join(ctx->monitor->thread, NULL) != 0)
 		clean_exit("pthread_join() failed", EXIT_FAILURE);
 }

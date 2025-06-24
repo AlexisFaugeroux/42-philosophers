@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:28:13 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/19 11:08:56 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/24 11:25:02 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ int	main(int argc, char *argv[])
 	if (parse(&args, argc, argv))
 	{
 		set_ctx(args);
+		free(args);
 		start();
 		free_ctx();
 	}

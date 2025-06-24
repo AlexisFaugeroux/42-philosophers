@@ -27,6 +27,7 @@ SRCS_DIR		= srcs/
 SRCS_FILES		= main.c \
 				  context/context.c \
 				  context/fork.c \
+				  context/monitor.c \
 				  context/philo.c \
 				  context/state.c \
 				  parse/parse.c \

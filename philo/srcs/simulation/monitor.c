@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/13 11:30:48 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/19 10:36:07 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/24 11:50:49 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,14 @@ static bool	monitor_die_time(t_ctx *ctx)
 	while (i < ctx->nb_philo)
 	{
 		if (pthread_mutex_lock(&(ctx->philo[i]->mutex_meal)) != 0)
-			clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
+			clean_exit("pthread_mutex_lock() failed", EXIT_FAILURE);
 		last_meal = ctx->philo[i]->start_last_meal;
 		if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal)) != 0)
-			clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
+			clean_exit("pthread_mutex_lock() failed", EXIT_FAILURE);
 		if (now_ms() >= last_meal + ctx->die_time)
 		{
+			ctx->monitor->is_over = true;
 			die(ctx->philo[i]);
-			ctx->is_over = true;
 			return (false);
 		}
 		i++;
@@ -48,7 +48,7 @@ static bool	monitor_nb_meal(t_ctx *ctx)
 			return (true);
 		i++;
 	}
-	ctx->is_over = true;
+	ctx->monitor->is_over = true;
 	return (false);
 }
 

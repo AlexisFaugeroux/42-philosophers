@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:33:51 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/13 13:19:26 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/24 11:45:07 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,13 +23,15 @@ void	destroy_mutexes(void)
 	while (i < ctx->nb_philo)
 	{
 		if (pthread_mutex_destroy(&(ctx->philo[i]->left_fork->mutex)) != 0)
-			clean_exit("pthread_mutex_destroy_failed()", EXIT_FAILURE);
+			clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
 		if (pthread_mutex_destroy(&(ctx->philo[i]->mutex_meal)) != 0)
-			clean_exit("pthread_mutex_destroy_failed()", EXIT_FAILURE);
+			clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
 		if (pthread_mutex_destroy(&(ctx->philo[i]->state->mutex)) != 0)
-			clean_exit("pthread_mutex_destroy_failed()", EXIT_FAILURE);
+			clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
 		i++;
 	}
+	if (pthread_mutex_destroy(&(ctx->monitor->is_over_mutex)) != 0)
+		clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
 	if (pthread_mutex_destroy(&(ctx->print_mutex)) != 0)
-		clean_exit("pthread_mutex_destroy_failed()", EXIT_FAILURE);
+		clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
 }

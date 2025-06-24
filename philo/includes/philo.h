@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:28:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/19 10:26:25 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/24 11:49:39 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,13 @@ typedef struct s_philo
 	t_state			*state;
 }				t_philo;
 
+typedef struct s_monitor
+{
+	pthread_t		thread;
+	bool			is_over;
+	pthread_mutex_t	is_over_mutex;
+}				t_monitor;
+
 typedef struct s_ctx
 {
 	long			start_time;
@@ -51,9 +58,8 @@ typedef struct s_ctx
 	int				eat_time;
 	int				sleep_time;
 	int				nb_meal;
-	bool			is_over;
 	t_philo			**philo;
-	pthread_t		monitor;
+	t_monitor		*monitor;
 	pthread_mutex_t	print_mutex;
 }				t_ctx;
 

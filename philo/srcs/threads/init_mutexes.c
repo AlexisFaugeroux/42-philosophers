@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:25:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/13 13:18:58 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/06/24 11:40:50 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,18 +20,23 @@ void	init_mutexes(void)
 
 	ctx = *get_ctx();
 	if (pthread_mutex_init(&(ctx->print_mutex), NULL) != 0)
-		clean_exit("pthread_mutex_init_failed()", EXIT_FAILURE);
+		clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
 	i = 0;
 	while (i < ctx->nb_philo)
 	{
 		if (pthread_mutex_init(&(ctx->philo[i]->left_fork->mutex), NULL) != 0)
-			clean_exit("pthread_mutex_init_failed()", EXIT_FAILURE);
-		if (pthread_mutex_init(&(ctx->philo[i]->right_fork->mutex), NULL) != 0)
-			clean_exit("pthread_mutex_init_failed()", EXIT_FAILURE);
+			clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
+		if (ctx->philo[i]->right_fork)
+		{
+			if (pthread_mutex_init(&(ctx->philo[i]->right_fork->mutex), NULL) != 0)
+				clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
+		}
 		if (pthread_mutex_init(&(ctx->philo[i]->mutex_meal), NULL) != 0)
-			clean_exit("pthread_mutex_init_failed()", EXIT_FAILURE);
+			clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
 		if (pthread_mutex_init(&(ctx->philo[i]->state->mutex), NULL) != 0)
-			clean_exit("pthread_mutex_init_failed()", EXIT_FAILURE);
+			clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
 		i++;
 	}
+	if (pthread_mutex_init(&(ctx->monitor->is_over_mutex), NULL) != 0)
+		clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
 }
