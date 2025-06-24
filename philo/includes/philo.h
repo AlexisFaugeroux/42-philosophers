@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:28:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/24 11:49:39 by alexos           ###   ########.fr       */
+/*   Updated: 2025/06/24 16:15:01 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,14 @@ typedef struct s_philo
 {
 	pthread_t		thread;
 	int				id;
-	long			start_last_meal;
+	long			start_meal;
+	pthread_mutex_t	mutex_start_meal;
 	int				meals_eaten;
-	pthread_mutex_t	mutex_meal;
+	pthread_mutex_t	mutex_meal_eaten;
 	t_fork			*left_fork;
+	bool			left_locked;
 	t_fork			*right_fork;
+	bool			right_locked;
 	t_state			*state;
 }				t_philo;
 

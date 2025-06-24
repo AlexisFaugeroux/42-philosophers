@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:09:07 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/24 11:48:35 by alexos           ###   ########.fr       */
+/*   Updated: 2025/06/24 18:32:31 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,16 @@ static bool	init_philos(t_philo **philo, int nb_philos, long start_time)
 			return (false);
 		i++;
 	}
-	i = 0;
-	while (nb_philos > 1 && i < nb_philos)
+	if (nb_philos == 1)
+		philo[0]->right_fork = philo[0]->left_fork;
+	else
 	{
-		philo[i]->right_fork = philo[(i + 1) % nb_philos]->left_fork;
-		i++;
+		i = 0;
+		while (nb_philos > 1 && i < nb_philos)
+		{
+			philo[i]->right_fork = philo[(i + 1) % nb_philos]->left_fork;
+			i++;
+		}
 	}
 	return (true);
 }

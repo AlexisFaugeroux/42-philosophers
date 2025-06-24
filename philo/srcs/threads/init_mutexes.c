@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:25:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/24 11:40:50 by alexos           ###   ########.fr       */
+/*   Updated: 2025/06/24 18:00:29 by alexos           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,9 @@ void	init_mutexes(void)
 	{
 		if (pthread_mutex_init(&(ctx->philo[i]->left_fork->mutex), NULL) != 0)
 			clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
-		if (ctx->philo[i]->right_fork)
-		{
-			if (pthread_mutex_init(&(ctx->philo[i]->right_fork->mutex), NULL) != 0)
-				clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
-		}
-		if (pthread_mutex_init(&(ctx->philo[i]->mutex_meal), NULL) != 0)
+		if (pthread_mutex_init(&(ctx->philo[i]->mutex_start_meal), NULL) != 0)
+			clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
+		if (pthread_mutex_init(&(ctx->philo[i]->mutex_meal_eaten), NULL) != 0)
 			clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);
 		if (pthread_mutex_init(&(ctx->philo[i]->state->mutex), NULL) != 0)
 			clean_exit("pthread_mutex_init() failed", EXIT_FAILURE);

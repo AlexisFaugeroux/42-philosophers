@@ -31,7 +31,13 @@ SRCS_FILES		= main.c \
 				  context/philo.c \
 				  context/state.c \
 				  parse/parse.c \
-				  simulation/actions.c \
+				  simulation/actions/die.c \
+				  simulation/actions/drop_forks.c \
+				  simulation/actions/eat.c \
+				  simulation/actions/sleeps.c \
+				  simulation/actions/take_forks.c \
+				  simulation/actions/think.c \
+				  simulation/helpers.c \
 				  simulation/monitor.c \
 				  simulation/philo.c \
 				  simulation/start.c \
