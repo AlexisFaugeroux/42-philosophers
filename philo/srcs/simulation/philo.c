@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:47:17 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/24 18:35:40 by alexos           ###   ########.fr       */
+/*   Updated: 2025/06/30 20:27:32 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,16 @@ void	*philo_routine(void *arg)
 	ctx = *get_ctx();
 	philo = (t_philo *)arg;
 	if (philo->id % 2 == 0)
-		ft_usleep(100);
+		ft_usleep(ctx->eat_time / 2);
 	while (!is_over(ctx->monitor))
 	{
 		take_forks(ctx, philo);
+		if (is_over(ctx->monitor))
+		{
+			printf("YOOOOOOO\n");
+			drop_forks(philo);
+			break ;
+		}
 		eat(philo);
 		drop_forks(philo);
 		sleeps(philo->id);

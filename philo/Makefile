@@ -12,7 +12,8 @@ WHITE    		= "\033[37m"    # White
 # Compiler
 NAME			= philo
 CC				= cc
-CFLAGS			= -Wall -Wextra -Werror -g3
+# CFLAGS			= -Wall -Wextra -Werror -fsanitize=thread -g
+CFLAGS			= -Wall -Wextra -Werror -g
 
 # Libraries
 LINKER			= -pthread
@@ -52,6 +53,7 @@ SRCS_FILES		= main.c \
 				  utils/ft_isdigit.c \
 				  utils/ft_isspace.c \
 				  utils/ft_usleep.c \
+				  utils/safe_log.c \
 				  utils/now_ms.c
 
 SRCS			= $(addprefix $(SRCS_DIR), $(SRCS_MAIN)) $(addprefix $(SRCS_DIR), $(SRCS_FILES))

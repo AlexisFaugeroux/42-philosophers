@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:28:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/24 16:15:01 by alexos           ###   ########.fr       */
+/*   Updated: 2025/06/30 19:59:12 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,9 @@ typedef struct s_fork
 typedef struct s_state
 {
 	bool			is_dead;
-	pthread_mutex_t	mutex;
+	bool			is_eating;
+	pthread_mutex_t	is_dead_mutex;
+	pthread_mutex_t	is_eating_mutex;
 }				t_state;
 
 typedef struct s_philo
@@ -40,9 +42,7 @@ typedef struct s_philo
 	int				meals_eaten;
 	pthread_mutex_t	mutex_meal_eaten;
 	t_fork			*left_fork;
-	bool			left_locked;
 	t_fork			*right_fork;
-	bool			right_locked;
 	t_state			*state;
 }				t_philo;
 
@@ -65,5 +65,14 @@ typedef struct s_ctx
 	t_monitor		*monitor;
 	pthread_mutex_t	print_mutex;
 }				t_ctx;
+
+typedef enum e_log_type
+{
+	TAKE_FORK,
+	EAT,
+	SLEEP,
+	THINK,
+	DIE,
+}				t_log_type;
 
 #endif
