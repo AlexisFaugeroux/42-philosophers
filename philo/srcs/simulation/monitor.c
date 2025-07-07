@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/13 11:30:48 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/30 19:33:28 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/07 11:32:08 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,19 +48,15 @@ static bool	monitor_nb_meal(t_ctx *ctx)
 	i = 0;
 	while (i < ctx->nb_philo)
 	{
-		if (pthread_mutex_lock(&(ctx->philo[i]->mutex_meal_eaten)) != 0
-			|| pthread_mutex_lock(&(ctx->philo[i]->state->is_eating_mutex)) != 0)
+		if (pthread_mutex_lock(&(ctx->philo[i]->mutex_meal_eaten)) != 0)
 			clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
-		if (ctx->philo[i]->meals_eaten < ctx->nb_meal
-			|| ctx->philo[i]->state->is_eating)
+		if (ctx->philo[i]->meals_eaten < ctx->nb_meal)
 		{
-			if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten)) != 0
-			|| pthread_mutex_unlock(&(ctx->philo[i]->state->is_eating_mutex)) != 0)
+			if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten)) != 0)
 				clean_exit("phtread_mutex_unlock() failed", EXIT_FAILURE);
 			return (true);
 		}
-		if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten)) != 0
-			|| pthread_mutex_unlock(&(ctx->philo[i]->state->is_eating_mutex)) != 0)
+		if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten)) != 0)
 			clean_exit("phtread_mutex_unlock() failed", EXIT_FAILURE);
 		i++;
 	}

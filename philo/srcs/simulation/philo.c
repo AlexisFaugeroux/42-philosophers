@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:47:17 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/30 20:27:32 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/07 11:34:58 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ void	*philo_routine(void *arg)
 		take_forks(ctx, philo);
 		if (is_over(ctx->monitor))
 		{
-			printf("YOOOOOOO\n");
 			drop_forks(philo);
 			break ;
 		}

@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:33:51 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/30 19:27:57 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/07 11:32:22 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,6 @@ void	destroy_mutexes(void)
 		if (pthread_mutex_destroy(&(ctx->philo[i]->mutex_meal_eaten)) != 0)
 			clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
 		if (pthread_mutex_destroy(&(ctx->philo[i]->state->is_dead_mutex)) != 0)
-			clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
-		if (pthread_mutex_destroy(&(ctx->philo[i]->state->is_eating_mutex)) != 0)
 			clean_exit("pthread_mutex_destroy() failed", EXIT_FAILURE);
 		i++;
 	}

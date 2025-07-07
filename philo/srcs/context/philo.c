@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:18:04 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/30 19:28:21 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/07 11:33:58 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ t_philo	*new_philo(int id, long start_time)
 	if (!philo->left_fork)
 		return (NULL);
 	philo->right_fork = NULL;
-	philo->state = new_state(false, false);
+	philo->state = new_state(false);
 	if (!philo->state)
 		return (NULL);
 	philo->id = id;

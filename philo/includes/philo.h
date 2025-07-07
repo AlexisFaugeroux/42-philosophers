@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 10:28:32 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/30 19:59:12 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/07 11:33:31 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,7 @@ typedef struct s_fork
 typedef struct s_state
 {
 	bool			is_dead;
-	bool			is_eating;
 	pthread_mutex_t	is_dead_mutex;
-	pthread_mutex_t	is_eating_mutex;
 }				t_state;
 
 typedef struct s_philo
