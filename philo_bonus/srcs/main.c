@@ -6,27 +6,30 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 10:43:43 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 12:14:30 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/13 19:52:41 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/context.h"
 #include "../includes/parse.h"
+#include "../includes/sem.h"
 #include "../includes/simulation.h"
+#include "../includes/processes.h"
 
 int	main(int argc, char *argv[])
 {
 	t_args	*args;
+	t_ctx	*ctx;
 
 	args = NULL;
 	if (parse(&args, argc, argv))
 	{
 		set_ctx(args);
 		free(args);
-		start_processes();
-		waitpids();
-		for (int i = 0; i < (*get_ctx())->nb_philo; i++)
-			printf("PID_NB: %d\n", (*get_ctx())->pids[i]);
+		ctx = *get_ctx();
+		start_processes(ctx->pids, ctx->nb_philo, run);
+		waitpids(ctx->pids, ctx->nb_philo);
+		unlink_semaphores();
 		free_ctx();
 	}
 	return (0);

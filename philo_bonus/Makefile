@@ -28,14 +28,29 @@ SRCS_DIR		= srcs/
 SRCS_FILES		= main.c \
 				  context/context.c \
 				  parse/parse.c \
-				  simulation/processes/start_processes.c \
-				  simulation/processes/waitpids.c \
+				  philo/free_philo.c \
+				  philo/new_philo.c \
+				  processes/kill_processes.c \
+				  processes/start_processes.c \
+				  processes/waitpids.c \
+				  semaphore/close_semaphores.c \
+				  semaphore/create_semaphore.c \
+				  semaphore/unlink_semaphores.c \
+				  simulation/actions/drop_forks.c \
+				  simulation/actions/eat.c \
+				  simulation/actions/sleeps.c \
+				  simulation/actions/take_forks.c \
+				  simulation/actions/think.c \
+				  simulation/monitor.c \
+				  simulation/run.c \
+				  threads/create_thread.c \
 				  utils/clean_exit.c \
 				  utils/ft_atoi.c \
 				  utils/ft_isdigit.c \
 				  utils/ft_isspace.c \
 				  utils/ft_usleep.c \
-				  utils/now_ms.c
+				  utils/now_ms.c \
+				  utils/safe_log.c
 
 SRCS			= $(addprefix $(SRCS_DIR), $(SRCS_MAIN)) $(addprefix $(SRCS_DIR), $(SRCS_FILES))
 SRCS_BONUS		= $(addprefix $(SRCS_DIR), $(SRCS_MAIN_BONUS)) $(addprefix $(SRCS_DIR), $(SRCS_FILES))

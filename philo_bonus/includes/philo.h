@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 10:46:20 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 11:39:37 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/13 19:16:02 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,13 @@
 # include <stdio.h>
 # include <stdbool.h>
 # include <string.h>
+# include <fcntl.h>
+# include <sys/wait.h>
 # include <sys/time.h>
+# include <sys/stat.h>
 # include <pthread.h>
+# include <semaphore.h>
+# include <signal.h>
 
 typedef enum e_log_type
 {
@@ -33,7 +38,6 @@ typedef enum e_log_type
 typedef struct s_philo
 {
 	int			id;
-	int			pid;
 	pthread_t	monitor;
 	long		start_meal;
 	int			meals_eaten;
@@ -41,5 +45,8 @@ typedef struct s_philo
 	bool		has_right_fork;
 	bool		is_dead;
 }				t_philo;
+
+t_philo	*new_philo(int id);
+void	free_philo(t_philo *philo);
 
 #endif

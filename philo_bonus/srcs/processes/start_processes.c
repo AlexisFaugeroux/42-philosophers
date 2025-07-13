@@ -1,28 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   waitpids.c                                         :+:      :+:    :+:   */
+/*   start_processes.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/13 11:46:01 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 12:06:31 by afaugero         ###   ########.fr       */
+/*   Created: 2025/07/13 11:45:31 by afaugero          #+#    #+#             */
+/*   Updated: 2025/07/13 17:47:50 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../includes/context.h"
+#include "../../includes/simulation.h"
+#include "../../includes/utils.h"
 
-void	waitpids(void)
+void	start_processes(int *pids, int nb, void (*run)(int))
 {
-	t_ctx	*ctx;
 	int		i;
-	int		status;
 
-	ctx = *get_ctx();
 	i = 0;
-	while (i < ctx->nb_philo)
+	while (i < nb)
 	{
-		waitpid(ctx->pids[i], &status, 0);
+		pids[i] = fork();
+		if (pids[i] == -1)
+			return (clean_exit("start_processes() failed" , EXIT_FAILURE));
+		if (pids[i] == 0)
+			run(i + 1);
 		i++;
 	}
 }

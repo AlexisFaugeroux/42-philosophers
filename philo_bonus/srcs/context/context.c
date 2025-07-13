@@ -6,11 +6,12 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 11:21:51 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 12:10:14 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/13 17:10:35 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/context.h"
+#include "../../includes/sem.h"
 #include "../../includes/utils.h"
 
 t_ctx	**get_ctx(void)
@@ -40,6 +41,8 @@ void	set_ctx(t_args *args)
 		(*ctx)->eat_time = args->eat_time;
 		(*ctx)->sleep_time = args->sleep_time;
 		(*ctx)->nb_meal = args->nb_meal;
+		(*ctx)->sem_forks = create_semaphore(SEM_FORKS, args->nb_philo);
+		(*ctx)->sem_log = create_semaphore(SEM_LOG, 1);
 	}
 }
 
