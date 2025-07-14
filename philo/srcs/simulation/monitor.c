@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/13 11:30:48 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/07 11:32:08 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/10 12:27:18 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,19 +21,15 @@ static bool	monitor_die_time(t_ctx *ctx)
 	i = 0;
 	while (i < ctx->nb_philo)
 	{
-		if (pthread_mutex_lock(&(ctx->philo[i]->mutex_start_meal)) != 0)
-			clean_exit("pthread_mutex_lock() failed", EXIT_FAILURE);
+		pthread_mutex_lock(&(ctx->philo[i]->mutex_start_meal));
 		last_meal = ctx->philo[i]->start_meal;
-		if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_start_meal)) != 0)
-			clean_exit("pthread_mutex_unlock() failed", EXIT_FAILURE);
+		pthread_mutex_unlock(&(ctx->philo[i]->mutex_start_meal));
 		if (now_ms() >= last_meal + ctx->die_time)
 		{
 			die(ctx->philo[i]);
-			if (pthread_mutex_lock(&(ctx->monitor->is_over_mutex)) != 0)
-				clean_exit("pthread_mutex_lock() failed", EXIT_FAILURE);
+			pthread_mutex_lock(&(ctx->monitor->is_over_mutex));
 			ctx->monitor->is_over = true;
-			if (pthread_mutex_unlock(&(ctx->monitor->is_over_mutex)) != 0)
-				clean_exit("pthread_mutex_unlock() failed", EXIT_FAILURE);
+			pthread_mutex_unlock(&(ctx->monitor->is_over_mutex));
 			return (false);
 		}
 		i++;
@@ -48,23 +44,22 @@ static bool	monitor_nb_meal(t_ctx *ctx)
 	i = 0;
 	while (i < ctx->nb_philo)
 	{
-		if (pthread_mutex_lock(&(ctx->philo[i]->mutex_meal_eaten)) != 0)
-			clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
-		if (ctx->philo[i]->meals_eaten < ctx->nb_meal)
+		pthread_mutex_lock(&(ctx->philo[i]->mutex_meal_eaten));
+		pthread_mutex_lock(&(ctx->philo[i]->mutex_is_eating));
+		if (ctx->philo[i]->is_eating
+			|| ctx->philo[i]->meals_eaten < ctx->nb_meal)
 		{
-			if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten)) != 0)
-				clean_exit("phtread_mutex_unlock() failed", EXIT_FAILURE);
+			pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten));
+			pthread_mutex_unlock(&(ctx->philo[i]->mutex_is_eating));
 			return (true);
 		}
-		if (pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten)) != 0)
-			clean_exit("phtread_mutex_unlock() failed", EXIT_FAILURE);
+		pthread_mutex_unlock(&(ctx->philo[i]->mutex_meal_eaten));
+		pthread_mutex_unlock(&(ctx->philo[i]->mutex_is_eating));
 		i++;
 	}
-	if (pthread_mutex_lock(&(ctx->monitor->is_over_mutex)) != 0)
-		clean_exit("pthread_mutex_lock() failed", EXIT_FAILURE);
+	pthread_mutex_lock(&(ctx->monitor->is_over_mutex));
 	ctx->monitor->is_over = true;
-	if (pthread_mutex_unlock(&(ctx->monitor->is_over_mutex)) != 0)
-		clean_exit("pthread_mutex_unlock() failed", EXIT_FAILURE);
+	pthread_mutex_unlock(&(ctx->monitor->is_over_mutex));
 	return (false);
 }
 

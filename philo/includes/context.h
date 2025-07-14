@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:22:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/07 11:33:22 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/10 14:31:40 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,8 @@ void		free_state(t_state *state);
 t_philo		*new_philo(int id, long start_time);
 void		free_philo(t_philo *philo);
 
-//
-t_monitor	*new_monitor();
+// monitor
+t_monitor	*new_monitor(void);
 void		free_monitor(t_monitor *monitor);
 
 // context

@@ -6,7 +6,7 @@
 /*   By: alexos <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/24 15:13:46 by alexos            #+#    #+#             */
-/*   Updated: 2025/07/07 11:32:48 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/10 13:38:13 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,16 +18,16 @@ void	eat(t_philo *philo)
 {
 	if (is_over((*get_ctx())->monitor))
 		return ;
-	if (pthread_mutex_lock(&(philo->mutex_start_meal)) != 0)
-		clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
+	pthread_mutex_lock(&(philo->mutex_start_meal));
 	philo->start_meal = now_ms();
-	if (pthread_mutex_unlock(&(philo->mutex_start_meal)) != 0)
-		clean_exit("phtread_mutex_unlock() failed", EXIT_FAILURE);
+	pthread_mutex_unlock(&(philo->mutex_start_meal));
+	pthread_mutex_lock(&(philo->mutex_is_eating));
 	safe_log(EAT, philo->id);
+	philo->is_eating = true;
 	ft_usleep((*get_ctx())->eat_time);
-	if (pthread_mutex_lock(&(philo->mutex_meal_eaten)) != 0)
-		clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
+	philo->is_eating = false;
+	pthread_mutex_unlock(&(philo->mutex_is_eating));
+	pthread_mutex_lock(&(philo->mutex_meal_eaten));
 	philo->meals_eaten++;
-	if (pthread_mutex_unlock(&(philo->mutex_meal_eaten)) != 0)
-		clean_exit("phtread_mutex_unlock() failed", EXIT_FAILURE);
+	pthread_mutex_unlock(&(philo->mutex_meal_eaten));
 }

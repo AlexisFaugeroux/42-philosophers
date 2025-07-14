@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/12 09:57:33 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/19 11:09:18 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/10 14:20:03 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static t_args	*new_args(int argc, char *argv[])
 
 	args = (t_args *)malloc(sizeof(t_args));
 	if (!args)
-		clean_exit("malloc failed()", EXIT_FAILURE);
+		return (perror("malloc failed()"), NULL);
 	args->nb_philo = ft_atoi(argv[1]);
 	args->die_time = ft_atoi(argv[2]);
 	args->eat_time = ft_atoi(argv[3]);

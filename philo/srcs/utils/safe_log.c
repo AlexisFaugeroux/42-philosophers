@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   logs.c                                             :+:      :+:    :+:   */
+/*   safe_log.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/30 19:57:06 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/30 20:07:34 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/10 12:11:56 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,7 @@ void	safe_log(t_log_type type, int philo_id)
 {
 	if (is_over((*get_ctx())->monitor))
 		return ;
-	if (pthread_mutex_lock(&((*get_ctx())->print_mutex)) != 0)
-		clean_exit("phtread_mutex_lock() failed", EXIT_FAILURE);
+	pthread_mutex_lock(&((*get_ctx())->print_mutex));
 	if (type == TAKE_FORK)
 		printf("%ld %d has taken a fork\n", now_ms(), philo_id);
 	else if (type == EAT)
@@ -30,6 +29,5 @@ void	safe_log(t_log_type type, int philo_id)
 		printf("%ld %d is thinking\n", now_ms(), philo_id);
 	else if (type == DIE)
 		printf("%ld %d died\n", now_ms(), philo_id);
-	if (pthread_mutex_unlock(&((*get_ctx())->print_mutex)) != 0)
-		clean_exit("phtread_mutex_unlock() failed", EXIT_FAILURE);
+	pthread_mutex_unlock(&((*get_ctx())->print_mutex));
 }

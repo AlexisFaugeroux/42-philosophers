@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 11:09:07 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/24 18:32:31 by alexos           ###   ########.fr       */
+/*   Updated: 2025/07/10 14:26:30 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,11 +55,10 @@ void	set_ctx(t_args *args)
 		(*ctx)->eat_time = args->eat_time;
 		(*ctx)->sleep_time = args->sleep_time;
 		(*ctx)->nb_meal = args->nb_meal;
-		(*ctx)->philo = (t_philo **)malloc(sizeof(t_philo *)
-				* (args->nb_philo + 1));
+		(*ctx)->philo = (t_philo **)malloc(sizeof(t_philo *) * args->nb_philo);
 		if (!(*ctx)->philo)
 			return (free(args), clean_exit("set_ctx() failed", EXIT_FAILURE));
-		(*ctx)->philo[args->nb_philo] = NULL;
+		(*ctx)->philo[args->nb_philo - 1] = NULL;
 		if (!init_philos((*ctx)->philo, args->nb_philo, (*ctx)->start_time))
 			return (free(args), clean_exit("set_ctx() failed", EXIT_FAILURE));
 		(*ctx)->monitor = new_monitor();
@@ -89,6 +88,7 @@ void	free_ctx(void)
 			free_philo((ctx)->philo[i]);
 			i++;
 		}
+		free(ctx->philo);
 		free_monitor(ctx->monitor);
 		free(ctx);
 		ctx = NULL;

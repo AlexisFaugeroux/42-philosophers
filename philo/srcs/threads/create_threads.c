@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/09 14:41:15 by afaugero          #+#    #+#             */
-/*   Updated: 2025/06/24 11:37:15 by alexos           ###   ########.fr       */
+/*   Updated: 2025/07/10 11:33:07 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ void	create_threads(void)
 			clean_exit("pthread_create() failed", EXIT_FAILURE);
 		i++;
 	}
-	if (pthread_create(&(ctx->monitor->thread), NULL, &monitor_routine, ctx) != 0)
+	if (pthread_create(&(ctx->monitor->thread), NULL, &monitor_routine, ctx)
+		!= 0)
 		clean_exit("pthread_create() failed", EXIT_FAILURE);
 }
