@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 10:46:20 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 19:16:02 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/15 14:20:39 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,7 @@ typedef struct s_philo
 	pthread_t	monitor;
 	long		start_meal;
 	int			meals_eaten;
-	bool		has_left_fork;
-	bool		has_right_fork;
-	bool		is_dead;
+	bool		has_full_belly;
 }				t_philo;
 
 t_philo	*new_philo(int id);

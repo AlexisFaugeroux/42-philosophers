@@ -6,11 +6,10 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 11:45:31 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 17:47:50 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/15 13:33:01 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/simulation.h"
 #include "../../includes/utils.h"
 
 void	start_processes(int *pids, int nb, void (*run)(int))

@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 12:05:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 19:05:06 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/15 14:03:29 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,8 @@
 # define STARVED 42
 
 void	run(int id);
-void	*monitor(void *arg);
+void	*monitor_parent(void *arg);
+void	*monitor_child(void *arg);
 
 // actions
 void	take_forks(int id, t_ctx *ctx);

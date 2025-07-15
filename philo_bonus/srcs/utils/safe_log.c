@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 16:14:30 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 19:58:08 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/15 11:28:12 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,9 @@ void	safe_log(sem_t *sem, int id, t_log_type action)
 	else if (action == THINK)
 		printf("%ld %d is thinking\n", now_ms(), id);
 	else if (action == DIE)
+	{
 		printf("%ld %d died\n", now_ms(), id);
+		return ;
+	}
 	sem_post(sem);
 }

@@ -41,7 +41,8 @@ SRCS_FILES		= main.c \
 				  simulation/actions/sleeps.c \
 				  simulation/actions/take_forks.c \
 				  simulation/actions/think.c \
-				  simulation/monitor.c \
+				  simulation/monitor_parent.c \
+				  simulation/monitor_child.c \
 				  simulation/run.c \
 				  threads/create_thread.c \
 				  utils/clean_exit.c \

@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:28:57 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 17:41:58 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/15 14:20:43 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@ t_philo	*new_philo(int id)
 	philo->id = id;
 	philo->start_meal = now_ms();
 	philo->meals_eaten = 0;
-	philo->has_left_fork = false;
-	philo->has_right_fork = false;
-	philo->is_dead = false;
+	philo->has_full_belly = false;
 	return (philo);
 }

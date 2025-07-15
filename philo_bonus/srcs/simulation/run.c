@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 16:13:44 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 19:46:15 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/15 14:03:15 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	run(int id)
 	t_philo	*philo = new_philo(id);
 
 	ctx = *get_ctx();
-	create_thread(&philo->monitor, &monitor, philo);
+	create_thread(&philo->monitor, &monitor_child, philo);
 	if (philo->id % 2 == 0)
 		ft_usleep(200);
 	while (1)
