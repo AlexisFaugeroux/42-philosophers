@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 11:28:16 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 16:20:06 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 11:49:41 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,6 @@ bool	ft_isdigit(int c);
 bool	ft_isspace(int c);
 void	ft_usleep(int duration_ms);
 long	now_ms(void);
-void	safe_log(sem_t *sem, int id, t_log_type action);
+void	safe_log(int id, t_log_type action);
 
 #endif

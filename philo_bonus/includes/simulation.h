@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 12:05:28 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/15 14:03:29 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 13:39:06 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,6 @@ void	take_forks(int id, t_ctx *ctx);
 void	eat(t_philo *philo, t_ctx *ctx);
 void	sleeps(int id, t_ctx *ctx);
 void	think(int id, t_ctx *ctx);
-void	drop_forks(sem_t *sem_forks);
+void	drop_forks(t_ctx *ctx);
 
 #endif

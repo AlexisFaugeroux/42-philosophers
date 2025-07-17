@@ -6,13 +6,13 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:19:47 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/15 14:10:32 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 15:07:22 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/utils.h"
 
-void	create_thread(pthread_t *thread, void* (*monitor)(void *), void *arg)
+void	create_thread(pthread_t *thread, void *(*monitor)(void *), void *arg)
 {
 	if (pthread_create(thread, NULL, monitor, arg) != 0)
 		clean_exit("pthread_create() failed", EXIT_FAILURE);

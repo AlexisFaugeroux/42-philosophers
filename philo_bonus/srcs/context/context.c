@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 11:21:51 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/15 13:23:43 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 15:00:06 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,8 +44,9 @@ void	set_ctx(t_args *args)
 		unlink_semaphores();
 		(*ctx)->sem_forks = create_semaphore(SEM_FORKS, args->nb_philo);
 		(*ctx)->sem_log = create_semaphore(SEM_LOG, 1);
+		(*ctx)->sem_limit = create_semaphore(SEM_LIMIT, args->nb_philo - 1);
 		(*ctx)->sem_death = create_semaphore(SEM_DEATH, 1);
-		(*ctx)->sem_death = create_semaphore(SEM_FULL_BELLY, 0);
+		(*ctx)->sem_full_belly = create_semaphore(SEM_FULL_BELLY, 0);
 	}
 }
 

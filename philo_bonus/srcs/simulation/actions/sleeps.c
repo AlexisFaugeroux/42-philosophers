@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 18:49:03 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 19:07:38 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 11:51:14 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,6 @@
 
 void	sleeps(int id, t_ctx *ctx)
 {
-	safe_log(ctx->sem_log, id, SLEEP);
+	safe_log(id, SLEEP);
 	ft_usleep(ctx->sleep_time);
 }

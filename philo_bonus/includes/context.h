@@ -6,13 +6,12 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 10:48:49 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/15 14:15:37 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 15:02:14 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CONTEXT_H
 # define CONTEXT_H
-
 
 # include "./parse.h"
 
@@ -27,6 +26,7 @@ typedef struct s_ctx
 	int			*pids;
 	sem_t		*sem_forks;
 	sem_t		*sem_log;
+	sem_t		*sem_limit;
 	sem_t		*sem_death;
 	sem_t		*sem_full_belly;
 	pthread_t	monitor;

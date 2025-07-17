@@ -6,14 +6,14 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 18:49:12 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 19:07:33 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 14:15:16 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../includes/context.h"
 #include "../../../includes/utils.h"
 
-void	think(int id, t_ctx *ctx)
+void	think(int id)
 {
-	safe_log(ctx->sem_log, id, THINK);
+	safe_log(id, THINK);
+	ft_usleep(1);
 }

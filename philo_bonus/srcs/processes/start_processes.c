@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 11:45:31 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/15 13:33:01 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 14:08:30 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	start_processes(int *pids, int nb, void (*run)(int))
 	{
 		pids[i] = fork();
 		if (pids[i] == -1)
-			return (clean_exit("start_processes() failed" , EXIT_FAILURE));
+			return (clean_exit("start_processes() failed", EXIT_FAILURE));
 		if (pids[i] == 0)
 			run(i + 1);
 		i++;

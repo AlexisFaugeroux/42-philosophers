@@ -6,7 +6,7 @@
 /*   By: afaugero <afaugero@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/13 17:48:30 by afaugero          #+#    #+#             */
-/*   Updated: 2025/07/13 19:46:00 by afaugero         ###   ########.fr       */
+/*   Updated: 2025/07/17 15:02:28 by afaugero         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,6 @@
 
 # include "./philo.h"
 
-void	create_thread(pthread_t *thread, void* (*monitor)(void *), void *arg);
+void	create_thread(pthread_t *thread, void *(*monitor)(void *), void *arg);
 
 #endif
